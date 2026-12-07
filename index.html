@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật Công Chúa Huyền Trâm 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Nền cánh hoa rơi & pháo hoa giấy -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nhạc nền At My Worst -->
+  <audio id="bg-music" src="At My Worst.mp3" loop preload="auto"></audio>
+
+  <!-- Nút điều khiển nhạc nền -->
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Bật hoặc tắt nhạc">
+    <span class="music-icon">🎵</span>
+    <span class="music-text">At My Worst: Bật</span>
+  </button>
+
+  <main class="app-shell">
+    <!-- MÀN HÌNH 1: CỔNG ĐĂNG NHẬP CÔNG CHÚA -->
+    <section id="screen-login" class="screen active" aria-labelledby="login-title">
+      <div class="card login-card">
+        <!-- Hoa góc trên -->
+        <div class="floral-corner top-left" aria-hidden="true"></div>
+        <div class="floral-corner top-right" aria-hidden="true"></div>
+        <div class="floral-corner bottom-left" aria-hidden="true"></div>
+        <div class="floral-corner bottom-right" aria-hidden="true"></div>
+
+        <div class="crown-badge" aria-hidden="true">👑</div>
+        <p class="eyebrow">Chỉ Dành Riêng Cho Bé</p>
+        <h1 id="login-title" class="serif-title">Hôm Nay Ai Sinh Nhật Ta?</h1>
+        <p class="subtitle">Nhập đúng mật mã mới cho vào xem quà sinh nhật đó nha công chúa 👑</p>
+
+        <form id="login-form" class="login-form" autocomplete="off">
+          <div class="input-group">
+            <label for="username">Tài khoản</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="Ví dụ: HuyenTram"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Mật khẩu</label>
+            <div class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Nhập mật khẩu bí mật..."
+                required
+              />
+              <button id="toggle-pw" class="pw-eye" type="button" aria-label="Hiện mật khẩu">👁️</button>
+            </div>
+          </div>
+
+          <p id="login-error" class="error-msg" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn-primary">
+            <span>Mở Cánh Cổng Hoa</span>
+            <span class="btn-sparkle">🌸</span>
+          </button>
+        </form>
+
+        <div class="hint-area">
+          <button id="hint-btn" class="hint-toggle" type="button">Gợi ý nhỏ nè 💌</button>
+          <p id="hint-text" class="hint-text hidden">
+            Tài khoản là tên em viết liền không dấu, còn mật khẩu là <strong>"ngoan xinh iu"</strong> (viết liền không dấu nha 💕).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2 (TRANG ĐẦU): CHÀO MỪNG & THỔI NẾN -->
+    <section id="screen-cake" class="screen" aria-labelledby="cake-title">
+      <div class="card cake-card">
+        <div class="floral-garland" aria-hidden="true">🌸 🌷 🌺 🌹 🌷 🌸</div>
+        <p class="eyebrow">Happy Birthday</p>
+        <h1 id="cake-title" class="serif-title">Chúc Mừng Sinh Nhật<br />Công Chúa Huyền Trâm 👑</h1>
+        <p class="subtitle hidden" id="cake-subtitle"></p>
+
+        <!-- Bánh kem hồng tương tác -->
+        <div class="cake-stage" id="cake-stage" role="button" tabindex="0" aria-label="Bánh sinh nhật có nến đang cháy">
+          <div class="candles">
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+          </div>
+          <div class="cake-top-icing">
+            <span class="berry">🍓</span>
+            <span class="flower-mini">🌸</span>
+            <span class="berry">🍓</span>
+          </div>
+          <div class="cake-tier tier-1"></div>
+          <div class="cake-tier tier-2">
+            <span class="cake-ribbon">🎀</span>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="cake-actions">
+          <button id="blow-btn" class="btn-primary" type="button">
+            Thổi Nến Nào 🌬️✨
+          </button>
+          <button id="next-to-letter-btn" class="btn-secondary hidden" type="button">
+            Đọc Bức Thư Của Anh →
+          </button>
+        </div>
+
+        <div class="footer-nav">
+          <button id="back-to-login-btn" class="hint-toggle" type="button">← Quay lại đăng nhập</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: PHONG THƯ HOA HỒNG & CHỌN QUÀ -->
+    <section id="screen-letter" class="screen" aria-labelledby="letter-title">
+      <div class="card letter-card">
+        <div class="floral-corner top-left" aria-hidden="true"></div>
+        <div class="floral-corner top-right" aria-hidden="true"></div>
+
+        <p class="eyebrow">Gửi Công Chúa Nhỏ</p>
+        <h1 id="letter-title" class="serif-title">Bức Thư Sinh Nhật</h1>
+
+        <!-- Phong thư niêm phong sáp -->
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở phong thư">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <div class="wax-seal" aria-hidden="true">🌹</div>
+          </div>
+          <p class="tap-hint" id="tap-hint">Chạm vào bông hoa niêm phong để mở thư 💌</p>
+        </div>
+
+        <!-- Nội dung thư sau khi mở -->
+        <article id="letter-paper" class="letter-paper hidden" aria-live="polite">
+          <div class="paper-flowers" aria-hidden="true">🌸 🌹 🌷</div>
+          <p id="typed-letter" class="typed-letter"></p>
+          <div class="letter-sign hidden" id="letter-sign">
+            <div class="sign-block">
+              <p class="sign-name">Ông chã</p>
+              <p class="sign-name">Hoàng Phúc</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chọn quà bắt buộc chọn Cả 3 -->
+        <div id="gift-section" class="voucher-section hidden">
+          <h2 class="voucher-heading">🎁 Em Chọn Món Quà Nào Nè?</h2>
+          <p class="voucher-sub">Chọn kỹ nha công chúa, ông chã đang nhìn đó 👀</p>
+          <div id="gift-grid" class="voucher-grid"></div>
+          <p id="gift-feedback" class="gift-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="footer-nav">
+          <button id="replay-btn" class="hint-toggle" type="button">← Quay lại thổi nến</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 4 (TRANG CUỐI): ALBUM KỶ NIỆM & KẾT THÚC -->
+    <section id="screen-finale" class="screen" aria-labelledby="finale-title">
+      <div class="card finale-card">
+        <div class="floral-corner top-left" aria-hidden="true"></div>
+        <div class="floral-corner top-right" aria-hidden="true"></div>
+        <div class="floral-corner bottom-left" aria-hidden="true"></div>
+        <div class="floral-corner bottom-right" aria-hidden="true"></div>
+
+        <p class="eyebrow">Cảm Ơn Bà Chã Đã Chọn Cả 3 💕</p>
+        <h1 id="finale-title" class="serif-title">Anh Và Tình Yêu Của Anh 🌸</h1>
+        <p class="subtitle">
+          Mỗi khoảnh khắc bên em đều là một bông hoa đẹp nhất. Chúc mừng sinh nhật bé Trâm của anh!
+        </p>
+
+        <!-- Trình chiếu ảnh kỷ niệm -->
+        <div class="gallery-stage">
+          <div class="polaroid-frame">
+            <img id="gallery-main-img" src="" alt="Ảnh kỷ niệm của Hoàng Phúc và Huyền Trâm" />
+            <div class="polaroid-caption">
+              <span id="gallery-counter">1 / 11</span>
+              <span>Hoàng Phúc ❤️ Huyền Trâm</span>
+            </div>
+          </div>
+
+          <div class="gallery-controls">
+            <button id="prev-photo-btn" class="gallery-nav-btn" type="button" aria-label="Ảnh trước">‹</button>
+            <button id="next-photo-btn" class="gallery-nav-btn" type="button" aria-label="Ảnh tiếp theo">›</button>
+          </div>
+        </div>
+
+        <div id="gallery-thumbs" class="gallery-thumbs" aria-label="Danh sách ảnh kỷ niệm"></div>
+
+        <div class="finale-promise">
+          🌸 Quà bí mật đang chờ em ở ngoài đời thật nha công chúa! 🌸
+        </div>
+
+        <div class="footer-nav">
+          <button id="back-to-letter-btn" class="hint-toggle" type="button">← Quay lại bức thư</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
